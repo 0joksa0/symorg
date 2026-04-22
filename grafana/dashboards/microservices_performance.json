@@ -1,0 +1,81 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "links": [],
+  "panels": [
+    {
+      "title": "Gateway Average Latency (s)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 8, "x": 0, "y": 0},
+      "targets": [{"expr": "sum(rate(http_request_duration_seconds_sum{service=\"gateway\",route=\"/api/process\"}[1m])) / sum(rate(http_request_duration_seconds_count{service=\"gateway\",route=\"/api/process\"}[1m]))", "refId": "A"}]
+    },
+    {
+      "title": "Gateway p95 Latency (s)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 8, "x": 8, "y": 0},
+      "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{service=\"gateway\",route=\"/api/process\"}[1m])))", "refId": "A"}]
+    },
+    {
+      "title": "Throughput per Service (rps)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 8, "x": 16, "y": 0},
+      "targets": [{"expr": "sum by (service) (rate(http_requests_total{status_code=~\"2..\"}[1m]))", "refId": "A"}]
+    },
+    {
+      "title": "Queue Wait per Service (s)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 8, "x": 0, "y": 8},
+      "targets": [{"expr": "sum by (service) (rate(request_queue_wait_seconds_sum[1m])) / sum by (service) (rate(request_queue_wait_seconds_count[1m]))", "refId": "A"}]
+    },
+    {
+      "title": "Local Service Time per Service (s)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 8, "x": 8, "y": 8},
+      "targets": [{"expr": "sum by (service) (rate(local_service_time_seconds_sum[1m])) / sum by (service) (rate(local_service_time_seconds_count[1m]))", "refId": "A"}]
+    },
+    {
+      "title": "Downstream Duration A->B (s)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 8, "x": 16, "y": 8},
+      "targets": [{"expr": "sum(rate(downstream_call_duration_seconds_sum{caller=\"service_a\",callee=\"service_b\"}[1m])) / sum(rate(downstream_call_duration_seconds_count{caller=\"service_a\",callee=\"service_b\"}[1m]))", "refId": "A"}]
+    },
+    {
+      "title": "In-Flight Requests", "type": "timeseries",
+      "gridPos": {"h": 8, "w": 8, "x": 0, "y": 16},
+      "targets": [{"expr": "sum by (service, route) (in_flight_requests)", "refId": "A"}]
+    },
+    {
+      "title": "Worker Slot Usage", "type": "timeseries",
+      "gridPos": {"h": 8, "w": 8, "x": 8, "y": 16},
+      "targets": [{"expr": "worker_slots_in_use", "refId": "A"}]
+    },
+    {
+      "title": "Error Count", "type": "timeseries",
+      "gridPos": {"h": 8, "w": 8, "x": 16, "y": 16},
+      "targets": [{"expr": "sum by (service) (rate(app_errors_total[1m])) + sum by (caller) (rate(downstream_errors_total[1m]))", "refId": "A"}]
+    },
+    {
+      "title": "Worker Busy Utilization Proxy", "type": "timeseries",
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 24},
+      "targets": [
+        {"expr": "rate(worker_busy_seconds_total{service=\"gateway\"}[1m]) / 32", "legendFormat": "gateway", "refId": "A"},
+        {"expr": "rate(worker_busy_seconds_total{service=\"service_a\"}[1m]) / 32", "legendFormat": "service_a", "refId": "B"},
+        {"expr": "rate(worker_busy_seconds_total{service=\"service_b\"}[1m]) / 32", "legendFormat": "service_b", "refId": "C"}
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": ["performance", "lqn", "microservices"],
+  "templating": {"list": []},
+  "time": {"from": "now-15m", "to": "now"},
+  "timepicker": {},
+  "timezone": "",
+  "title": "Microservices Performance Lab",
+  "uid": "microservices-performance-lab",
+  "version": 1,
+  "weekStart": ""
+}

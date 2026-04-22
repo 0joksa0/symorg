@@ -1,0 +1,17 @@
+{
+  "gateway_throughput": 161.54545454545453,
+  "gateway_mean_latency": 0.42285199142881713,
+  "gateway_p95_latency": 0.8487916950306327,
+  "gateway_mean_queue_wait": 0.2095945729749057,
+  "service_a_mean_queue_wait": 1.5405369706164426e-06,
+  "service_b_mean_queue_wait": 3.188082535022482e-06,
+  "gateway_mean_local_service": 0.01671848946257395,
+  "service_a_mean_local_service": 0.014173278025875612,
+  "service_b_mean_local_service": 0.012131533598542046,
+  "a_to_b_mean_downstream": 0.09156208392008745,
+  "gateway_utilization_proxy": 0.9803417447557049,
+  "service_a_utilization_proxy": 0.5341714046602523,
+  "service_b_utilization_proxy": 0.061193952040829655,
+  "service_a_mean_cpu_percent": 83.13333333333333,
+  "service_b_peak_rss_bytes": 59785216.0
+}

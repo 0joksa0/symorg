@@ -1,0 +1,17 @@
+{
+  "gateway_throughput": 0.0,
+  "gateway_mean_latency": NaN,
+  "gateway_p95_latency": NaN,
+  "gateway_mean_queue_wait": NaN,
+  "service_a_mean_queue_wait": NaN,
+  "service_b_mean_queue_wait": NaN,
+  "gateway_mean_local_service": NaN,
+  "service_a_mean_local_service": NaN,
+  "service_b_mean_local_service": NaN,
+  "a_to_b_mean_downstream": NaN,
+  "gateway_utilization_proxy": 0.0,
+  "service_a_utilization_proxy": 0.0,
+  "service_b_utilization_proxy": 0.0,
+  "service_a_mean_cpu_percent": 0.25,
+  "service_b_peak_rss_bytes": 58281984.0
+}

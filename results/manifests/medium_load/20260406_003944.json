@@ -1,0 +1,71 @@
+{
+  "experiment_id": "exp_medium_load_20260406_003944",
+  "scenario_tag": "medium_load",
+  "start_time": "2026-04-06T00:39:44Z",
+  "end_time": "2026-04-06T00:42:46.502410+00:00",
+  "git_commit_hash": null,
+  "docker_image_tags": [
+    "exp_gateway         symorg_micro_service-gateway     latest              linux/amd64         36b74a5203ba        57.5MB              About an hour ago",
+    "exp_grafana         grafana/grafana                  11.3.0              linux/amd64         a0f881232a6f        133MB               17 months ago",
+    "exp_locust          locustio/locust                  2.31.8              linux/amd64         aace7624daa6        100MB               18 months ago",
+    "exp_prometheus      prom/prometheus                  v2.54.1             linux/amd64         f6639335d34a        108MB               19 months ago",
+    "exp_service_a       symorg_micro_service-service_a   latest              linux/amd64         d0a41d90341b        57.5MB              About an hour ago",
+    "exp_service_b       symorg_micro_service-service_b   latest              linux/amd64         fbf910e4fcca        56.9MB              About an hour ago"
+  ],
+  "env_parameters": {},
+  "service_debug_configs": {
+    "gateway": {
+      "service_name": "gateway",
+      "version": "0.1.0",
+      "hostname": "7e3bcefde7d4",
+      "python_version": "3.12.13",
+      "max_concurrency": 96,
+      "local_pre_cpu_ms": 0.3,
+      "local_pre_io_ms": 0.1,
+      "local_post_cpu_ms": 0.3,
+      "local_post_io_ms": 0.1,
+      "downstream_timeout_seconds": 4.0
+    },
+    "service_a": {
+      "service_name": "service_a",
+      "version": "0.1.0",
+      "hostname": "96b78651b801",
+      "python_version": "3.12.13",
+      "max_concurrency": 40,
+      "local_pre_cpu_ms": 1.2,
+      "local_pre_io_ms": 0.4,
+      "local_post_cpu_ms": 0.4,
+      "local_post_io_ms": 0.4,
+      "downstream_timeout_seconds": 4.0
+    },
+    "service_b": {
+      "service_name": "service_b",
+      "version": "0.1.0",
+      "hostname": "1f8058846cd2",
+      "python_version": "3.12.13",
+      "max_concurrency": 8,
+      "service_b_cpu_ms": 20.0,
+      "service_b_io_ms": 100.0
+    }
+  },
+  "locust_parameters": {
+    "users": 40,
+    "spawn_rate": 8.0,
+    "run_time": "180s",
+    "target_host": "http://gateway:8000"
+  },
+  "output_files": {
+    "locust_csv": [
+      "results/locust/medium_load/20260406_003944_stats.csv",
+      "results/locust/medium_load/20260406_003944_stats_history.csv",
+      "results/locust/medium_load/20260406_003944_failures.csv"
+    ],
+    "trace_exports": [
+      "results/traces/medium_load/20260406_000104.jsonl",
+      "results/traces/medium_load/20260406_003050.jsonl",
+      "results/traces/medium_load/20260406_003946.jsonl"
+    ],
+    "aggregate_file": "results/aggregates/medium_load/20260406_003944.json",
+    "resource_summary_file": "results/aggregates/medium_load/20260406_003944_resource_summary.json"
+  }
+}

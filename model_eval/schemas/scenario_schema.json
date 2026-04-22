@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScenarioRecord",
+  "type": "object",
+  "required": [
+    "scenario_tag",
+    "offered_load_level",
+    "max_concurrency_gateway",
+    "max_concurrency_a",
+    "max_concurrency_b",
+    "gateway_local_pre_cpu_ms",
+    "gateway_local_pre_io_ms",
+    "gateway_local_post_cpu_ms",
+    "gateway_local_post_io_ms",
+    "service_a_local_pre_cpu_ms",
+    "service_a_local_pre_io_ms",
+    "service_a_local_post_cpu_ms",
+    "service_a_local_post_io_ms",
+    "service_b_cpu_ms",
+    "service_b_io_ms",
+    "timeout_gateway_s",
+    "timeout_a_s"
+  ],
+  "properties": {
+    "scenario_tag": {"type": "string"},
+    "offered_load_level": {"type": "string"},
+    "max_concurrency_gateway": {"type": "number"},
+    "max_concurrency_a": {"type": "number"},
+    "max_concurrency_b": {"type": "number"},
+    "gateway_local_pre_cpu_ms": {"type": "number"},
+    "gateway_local_pre_io_ms": {"type": "number"},
+    "gateway_local_post_cpu_ms": {"type": "number"},
+    "gateway_local_post_io_ms": {"type": "number"},
+    "service_a_local_pre_cpu_ms": {"type": "number"},
+    "service_a_local_pre_io_ms": {"type": "number"},
+    "service_a_local_post_cpu_ms": {"type": "number"},
+    "service_a_local_post_io_ms": {"type": "number"},
+    "service_b_cpu_ms": {"type": "number"},
+    "service_b_io_ms": {"type": "number"},
+    "timeout_gateway_s": {"type": "number"},
+    "timeout_a_s": {"type": "number"}
+  }
+}

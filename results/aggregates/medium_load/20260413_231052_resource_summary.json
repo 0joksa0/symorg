@@ -1,0 +1,26 @@
+{
+  "gateway": {
+    "mean_cpu_percent": 3.8333333333333335,
+    "max_cpu_percent": 5.0,
+    "mean_rss_bytes": 64560128.0,
+    "max_rss_bytes": 64577536.0,
+    "mean_threads": 5.0,
+    "max_threads": 5.0
+  },
+  "service_a": {
+    "mean_cpu_percent": 6.333333333333334,
+    "max_cpu_percent": 7.0,
+    "mean_rss_bytes": 65634986.66666667,
+    "max_rss_bytes": 65687552.0,
+    "mean_threads": 5.0,
+    "max_threads": 5.0
+  },
+  "service_b": {
+    "mean_cpu_percent": 48.91666666666667,
+    "max_cpu_percent": 50.2,
+    "mean_rss_bytes": 62077610.666666664,
+    "max_rss_bytes": 62095360.0,
+    "mean_threads": 5.0,
+    "max_threads": 5.0
+  }
+}
